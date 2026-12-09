@@ -87,6 +87,7 @@ ul.site-nav-menu .site-nav-link {text-transform:uppercase; letter-spacing:1px; c
 .bottom-bar-note {display:none; border-top:1px solid #eee; text-align:center; font-size:13px; line-height:1.35; color:#545050; padding:6px 14px;}
 .bottom-bar-note.active {display:block;}
 .bottom-bar-note a {color:#D33880; text-decoration:underline;}
+.bottom-bar-note a[href^="tel"] {color:#D33880; text-decoration:underline;}
 .bottom-bar a {flex:1; text-decoration:none; border-radius:12px; font-size:15px; font-weight:600; display:flex; align-items:center; justify-content:center; transition:all 0.25s ease; position:relative; overflow:hidden;}
 .bottom-bar a::after {content:""; position:absolute; top:0; left:-100%; width:100%; height:100%; background:linear-gradient( 120deg, transparent, rgba(255,255,255,0.4), transparent ); transition:0.5s;}
 .bottom-bar a:hover::after {left:100%;}
@@ -603,6 +604,25 @@ div#fund-content h2 {text-shadow:unset;}
 .blog-cta {text-align:center; margin-top:50px; padding-top:40px; border-top:3px dashed var(--clr-dropdown-link-hov);}
 .blog-cta h3 {font-size:36px; text-transform:uppercase;}
 .blog-cta .step-links {margin-top:25px;}
+
+/* ---------- Event photo gallery (catering) ---------- */
+.cater-gallery h2 {margin-bottom:30px;}
+
+/* ---------- Occasion cards (catering) ---------- */
+.cater-occasions h2 {margin-bottom:30px;}
+.cater-occasions .cater-card {height:100%;}
+
+/* ---------- FAQ accordion (catering) ---------- */
+.cater-faq h2 {margin-bottom:30px;}
+.faq-list {max-width:900px; margin:0 auto; text-align:left;}
+.faq-item {background:#fff; border:solid 3px var(--clr-dropdown-link-hov); border-radius:20px; box-shadow:-6px 6px var(--clr-dropdown-link-hov); margin-bottom:20px; overflow:hidden;}
+.faq-item summary {list-style:none; cursor:pointer; padding:18px 55px 18px 24px; font-size:22px; font-weight:600; color:#D33880; position:relative;}
+.faq-item summary::-webkit-details-marker {display:none;}
+.faq-item summary::after {content:"+"; position:absolute; right:22px; top:50%; transform:translateY(-50%) rotate(0deg); font-size:26px; font-weight:700; color:var(--clr-dropdown-link-hov); transition:transform 0.25s ease;}
+.faq-item[open] summary::after {transform:translateY(-50%) rotate(45deg);}
+.faq-item .faq-answer {padding:0 24px 22px;}
+.faq-item .faq-answer > p {font-size:18px; line-height:1.6; margin:0; color:#000;}
+.faq-item .faq-answer > p + p {margin-top:14px;}
 
 /* ---------- Not used by any page ---------- */
 .text-purple {color:var(--primary-color) !important;}

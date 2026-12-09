@@ -23,7 +23,7 @@
 (function () {
   "use strict";
 
-  var DATA_URL = "assets/data/locations.json";
+  var DATA_URL = "/assets/data/locations.json";
   var PAGE_PATH = "location.html";
   var dataPromise = null;
 

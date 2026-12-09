@@ -384,6 +384,7 @@ a[href^=tel] {text-decoration:inherit; color:inherit;}
     .site-nav ul.site-nav-menu {gap:13px; flex-direction:column;}
     .footer-content ul.social-accounts {display:flex; justify-content:center; gap:10px;}
     .footer {margin-bottom: 75px;}
+    #footer:has(.bottom-bar-note.active) .footer {margin-bottom:0; padding-bottom:150px;}
     .site-nav-menu .email-btn {display: none;}
     .bottom-bar a {font-size: 24px;}
 

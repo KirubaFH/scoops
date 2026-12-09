@@ -161,7 +161,7 @@ document.addEventListener('DOMContentLoaded', function () {
 $(document).ready(function () {
 
   /* Load Header */
-  $("#header").load("includes/header.html", function () {
+  $("#header").load("/includes/header.html", function () {
 
     // fill shop order links from assets/data/locations.json
     if (window.ScoopLocations) ScoopLocations.apply(this);
@@ -203,7 +203,7 @@ $(document).ready(function () {
   });
   
   /* Load Mobile Menu */
-  $("#mobile-menu").attr("data-lenis-prevent", "").load("includes/mobilemenu.html", function () {
+  $("#mobile-menu").attr("data-lenis-prevent", "").load("/includes/mobilemenu.html", function () {
     if (window.ScoopLocations) ScoopLocations.apply(this);
   });
 
@@ -319,14 +319,14 @@ $(document)
 /* =========================================
   Footer section
 ========================================= */
-$("#footer").load("includes/footer.html", function () {
+$("#footer").load("/includes/footer.html", function () {
   // Per-page override of the pinned mobile button (e.g. catering.html → "Get a Catering Quote")
   const body = document.body;
   const ctaText = body.dataset.bottomCtaText;
   const ctaHref = body.dataset.bottomCtaHref;
   const ctaSubtext = body.dataset.bottomCtaSubtext;
   if (ctaSubtext) {
-    $(this).find(".bottom-bar-note").text(ctaSubtext).addClass("active");
+    $(this).find(".bottom-bar-note").html(ctaSubtext).addClass("active");
   }
   if (ctaText || ctaHref) {
     const $btn = $(this).find(".bottom-bar .order-btn").first();
@@ -349,4 +349,76 @@ $("#footer").load("includes/footer.html", function () {
     }
   }
 });
+
+/* =========================================
+   FAQ ACCORDION (smooth open + close)
+========================================= */
+(function () {
+  const items = document.querySelectorAll(".faq-item");
+  if (!items.length) return;
+
+  class FaqAccordion {
+    constructor(el) {
+      this.el = el;
+      this.summary = el.querySelector("summary");
+      this.content = el.querySelector(".faq-answer");
+      this.animation = null;
+      this.isClosing = false;
+      this.isExpanding = false;
+      this.summary.addEventListener("click", (e) => this.onClick(e));
+    }
+
+    onClick(e) {
+      e.preventDefault();
+      this.el.style.overflow = "hidden";
+      if (this.isClosing || !this.el.open) {
+        this.open();
+      } else if (this.isExpanding || this.el.open) {
+        this.shrink();
+      }
+    }
+
+    shrink() {
+      this.isClosing = true;
+      const startHeight = `${this.el.offsetHeight}px`;
+      const endHeight = `${this.summary.offsetHeight}px`;
+      if (this.animation) this.animation.cancel();
+      this.animation = this.el.animate(
+        { height: [startHeight, endHeight] },
+        { duration: 300, easing: "ease-out" }
+      );
+      this.animation.onfinish = () => this.onAnimationFinish(false);
+      this.animation.oncancel = () => (this.isClosing = false);
+    }
+
+    open() {
+      this.el.style.height = `${this.el.offsetHeight}px`;
+      this.el.open = true;
+      requestAnimationFrame(() => this.expand());
+    }
+
+    expand() {
+      this.isExpanding = true;
+      const startHeight = `${this.el.offsetHeight}px`;
+      const endHeight = `${this.summary.offsetHeight + this.content.offsetHeight}px`;
+      if (this.animation) this.animation.cancel();
+      this.animation = this.el.animate(
+        { height: [startHeight, endHeight] },
+        { duration: 300, easing: "ease-out" }
+      );
+      this.animation.onfinish = () => this.onAnimationFinish(true);
+      this.animation.oncancel = () => (this.isExpanding = false);
+    }
+
+    onAnimationFinish(open) {
+      this.el.open = open;
+      this.animation = null;
+      this.isClosing = false;
+      this.isExpanding = false;
+      this.el.style.height = this.el.style.overflow = "";
+    }
+  }
+
+  items.forEach((el) => new FaqAccordion(el));
+})();
 

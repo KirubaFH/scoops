@@ -1,0 +1,9 @@
+RewriteEngine On
+
+# Clean URL: serve catering/index.html for /catering WITHOUT redirecting to
+# add a trailing slash (keeps the address bar showing /catering).
+DirectorySlash Off
+RewriteRule ^catering/?$ catering/index.html [L]
+
+# Redirect the old catering.html URL to the new clean /catering URL
+Redirect 301 /catering.html /catering

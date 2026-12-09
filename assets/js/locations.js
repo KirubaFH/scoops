@@ -23,7 +23,18 @@
 (function () {
   "use strict";
 
-  var DATA_URL = "/assets/data/locations.json";
+  // Site root: works at domain root, GitHub Pages subpaths, and staging subpaths
+  var SITE_ROOT = (function () {
+    var scripts = document.getElementsByTagName("script");
+    for (var i = 0; i < scripts.length; i++) {
+      var src = scripts[i].src;
+      var idx = src.indexOf("assets/js/locations.js");
+      if (idx !== -1) return src.slice(0, idx);
+    }
+    return "/";
+  })();
+
+  var DATA_URL = SITE_ROOT + "assets/data/locations.json";
   var PAGE_PATH = "location.html";
   var dataPromise = null;
 
@@ -46,7 +57,7 @@
   function cityLine(a) { return a.city + ", " + a.state + " " + a.postalCode; }
   function fullAddress(a) { return a.street + ", " + cityLine(a); }
   function telHref(phone) { return "tel:+1" + phone.replace(/\D/g, ""); }
-  function pageLink(loc) { return PAGE_PATH + "#" + loc.id; }
+  function pageLink(loc) { return SITE_ROOT + PAGE_PATH + "#" + loc.id; }
 
   function allLocations(data) {
     var list = [];

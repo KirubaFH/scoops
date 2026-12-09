@@ -1,4 +1,33 @@
 /* =========================================
+   SITE ROOT (works at domain root, GitHub Pages
+   subpaths, and nested pages like /catering/)
+========================================= */
+var SITE_ROOT = (function () {
+  var scripts = document.getElementsByTagName("script");
+  for (var i = 0; i < scripts.length; i++) {
+    var src = scripts[i].src;
+    var idx = src.indexOf("assets/js/script.js");
+    if (idx !== -1) return src.slice(0, idx);
+  }
+  return "/";
+})();
+
+function resolveSiteUrl(path) {
+  if (!path) return path;
+  if (/^(#|https?:|mailto:|tel:|sms:|javascript:)/i.test(path)) return path;
+  return SITE_ROOT + path;
+}
+
+function rewriteSiteLinks($container) {
+  $container.find("[href], [src]").each(function () {
+    var attr = this.hasAttribute("href") ? "href" : "src";
+    var val = this.getAttribute(attr);
+    if (!val || /^(https?:)?\/\/|^(#|mailto:|tel:|sms:|javascript:)/i.test(val)) return;
+    this.setAttribute(attr, resolveSiteUrl(val));
+  });
+}
+
+/* =========================================
    SMOOTH SCROLL (LENIS)
 ========================================= */
 let lenis = null;
@@ -161,7 +190,9 @@ document.addEventListener('DOMContentLoaded', function () {
 $(document).ready(function () {
 
   /* Load Header */
-  $("#header").load("/includes/header.html", function () {
+  $("#header").load(SITE_ROOT + "includes/header.html", function () {
+
+    rewriteSiteLinks($(this));
 
     // fill shop order links from assets/data/locations.json
     if (window.ScoopLocations) ScoopLocations.apply(this);
@@ -203,7 +234,8 @@ $(document).ready(function () {
   });
   
   /* Load Mobile Menu */
-  $("#mobile-menu").attr("data-lenis-prevent", "").load("/includes/mobilemenu.html", function () {
+  $("#mobile-menu").attr("data-lenis-prevent", "").load(SITE_ROOT + "includes/mobilemenu.html", function () {
+    rewriteSiteLinks($(this));
     if (window.ScoopLocations) ScoopLocations.apply(this);
   });
 
@@ -319,8 +351,10 @@ $(document)
 /* =========================================
   Footer section
 ========================================= */
-$("#footer").load("/includes/footer.html", function () {
-  // Per-page override of the pinned mobile button (e.g. catering.html → "Get a Catering Quote")
+$("#footer").load(SITE_ROOT + "includes/footer.html", function () {
+  rewriteSiteLinks($(this));
+
+  // Per-page override of the pinned mobile button (e.g. catering/index.html → "Get a Catering Quote")
   const body = document.body;
   const ctaText = body.dataset.bottomCtaText;
   const ctaHref = body.dataset.bottomCtaHref;
@@ -331,7 +365,7 @@ $("#footer").load("/includes/footer.html", function () {
   if (ctaText || ctaHref) {
     const $btn = $(this).find(".bottom-bar .order-btn").first();
     if (ctaText) $btn.text(ctaText);
-    if (ctaHref) $btn.attr("href", ctaHref);
+    if (ctaHref) $btn.attr("href", resolveSiteUrl(ctaHref));
 
     // In-page target: scroll to it without adding "#..." to the address bar
     if (ctaHref && ctaHref.charAt(0) === "#") {

@@ -631,7 +631,7 @@ a[href^=tel] {text-decoration:inherit; color:inherit;}
 @media (min-width: 768px) {
 
     /* ---------- Footer & bottom bar ---------- */
-    .bottom-bar {display: none;}
+    .bottom-bar-wrap {display: none;}
 
 }
 

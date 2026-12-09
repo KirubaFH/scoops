@@ -324,6 +324,10 @@ $("#footer").load("includes/footer.html", function () {
   const body = document.body;
   const ctaText = body.dataset.bottomCtaText;
   const ctaHref = body.dataset.bottomCtaHref;
+  const ctaSubtext = body.dataset.bottomCtaSubtext;
+  if (ctaSubtext) {
+    $(this).find(".bottom-bar-note").text(ctaSubtext).addClass("active");
+  }
   if (ctaText || ctaHref) {
     const $btn = $(this).find(".bottom-bar .order-btn").first();
     if (ctaText) $btn.text(ctaText);

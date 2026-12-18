@@ -95,6 +95,7 @@
                 '<p class="contact"><a href="' + telHref(loc.phone) + '">' + esc(loc.phone) + "</a></p>" +
                 hours +
                 '<div class="mb-2 mt-4">' + links.join(" ") + "</div>" +
+                '<p class="location-catering-note">Planning an office party or event? See our <a href="' + SITE_ROOT + 'catering/">ice cream catering</a>.</p>' +
               "</div>" +
             "</div>"
           );

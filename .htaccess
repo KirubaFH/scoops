@@ -4,6 +4,8 @@ RewriteEngine On
 # add a trailing slash (keeps the address bar showing /catering).
 DirectorySlash Off
 RewriteRule ^catering/?$ catering/index.html [L]
+# Catering audience pages: /catering/corporate and /catering/weddings
+RewriteRule ^catering/(corporate|weddings)/?$ catering/$1/index.html [L]
 
 # Redirect the old catering.html URL to the new clean /catering URL
 Redirect 301 /catering.html /catering

@@ -400,7 +400,7 @@ div#fund-content h2 {text-shadow:unset;}
 .area-chips li i {color:var(--clr-light); margin-right:4px;}
 .area-chips-nj li {border-color:var(--clr-dropdown-link-hov); color:var(--clr-dropdown-link-hov); box-shadow:-3px 3px var(--clr-dropdown-link-hov);}
 .area-chips-nj li i {color:var(--clr-dropdown-link-hov);}
-.cake-vegan-box .area-chips em {font-style:normal; font-size:13px; font-weight:700; background:var(--clr-dropdown-link-hov); color:#fff; border-radius:20px; padding:1px 8px; margin-left:6px; vertical-align:middle;}
+.cake-vegan-box .area-chips em, .cake-flavors em {font-style:normal; font-size:13px; font-weight:700; background:var(--clr-dropdown-link-hov); color:#fff; border-radius:20px; padding:1px 8px; margin-left:6px; vertical-align:middle;}
 
 /* ---------- Cake order page ---------- */
 .cake-order-branches {height:100dvh; display:flex; align-items:center; justify-content:center;}
